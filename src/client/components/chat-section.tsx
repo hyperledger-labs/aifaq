@@ -4,7 +4,7 @@ import { FormEvent, useState, useRef, useEffect } from "react";
 import { Message } from "@/lib/types";
 import ChatInput from "./chat-input";
 import { MessageContent as ImportedMessageContent } from "./message-content";
-import { cn } from "@/lib/utils";
+import { cn, escapeHtml } from "@/lib/utils";
 
 function TypewriterText({ content, onComplete }: { content: string; onComplete?: () => void }) {
   const [displayedContent, setDisplayedContent] = useState("");
@@ -63,8 +63,8 @@ function LocalMessageContent({ content }: { content: string }) {
               );
             }
 
-            // Regular text with formatting
-            const formattedLine = line
+            // Regular text with formatting (escape raw HTML first to prevent XSS)
+            const formattedLine = escapeHtml(line)
               .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
               .replace(/\*(.*?)\*/g, '<em>$1</em>')
               .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-mono text-sm">$1</code>');

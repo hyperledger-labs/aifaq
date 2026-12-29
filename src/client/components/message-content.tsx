@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { escapeHtml } from "@/lib/utils";
 
 function CodeBlock({ language, code }: { language: string; code: string }) {
   const [copied, setCopied] = useState(false);
@@ -78,8 +79,8 @@ function MessageContent({ content }: { content: string }) {
               );
             }
 
-            // Handle regular text with bold elements only
-            let formattedText = line;
+            // Handle regular text with bold elements only (escape raw HTML first to prevent XSS)
+            let formattedText = escapeHtml(line);
             // Only handle bold formatting with **
             formattedText = formattedText.replace(
               /\*\*(.*?)\*\*/g,
